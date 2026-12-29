@@ -2,15 +2,9 @@ syntax = "proto3";
 
 option java_package = "com.bluedragonmc.api.grpc";
 
-enum MapFormat {
-  ANVIL = 0;
-  POLAR = 1;
-}
-
 message MapSource {
   string map_id = 1;
   string map_url = 2;
-  MapFormat map_format = 3;
   string map_config = 4;
 }
 
