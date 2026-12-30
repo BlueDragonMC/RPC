@@ -8,6 +8,7 @@ import "common/common_types.proto";
 service MapService {
   rpc GetAvailableMaps(GetAvailableMapsRequest) returns (MapList);
   rpc UpdateMapConfig(UpdateMapConfigRequest) returns (google.protobuf.Empty);
+  rpc CopyMapData(CopyMapDataRequest) returns (google.protobuf.Empty);
 }
 
 message MapList {
@@ -29,4 +30,9 @@ message GetAvailableMapsRequest {
 message UpdateMapConfigRequest {
   string map_id = 1;
   string config_json = 2;
+}
+
+message CopyMapDataRequest {
+  string source_map_id = 1;
+  string target_map_id = 2;
 }
