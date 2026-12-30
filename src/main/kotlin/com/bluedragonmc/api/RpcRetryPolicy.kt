@@ -8,7 +8,7 @@ object RpcRetryPolicy {
     internal val retryableMethods: Map<String, Set<String>> = mapOf(
         "InstanceService" to setOf("InitGameServer", "CreateInstance", "RemoveInstance", "GetTotalPlayerCount"),
         "QueueService" to setOf("AddToQueue", "BulkAddToQueue", "RemoveFromQueue"),
-        "MapService" to setOf("GetAvailableMaps", "UpdateMapConfig", "CopyMapData"),
+        "MapService" to setOf("GetAvailableMaps", "UpdateMapConfig", "CopyMapData", "DeleteMap"),
         "PlayerTracker" to setOf("QueryPlayer"),
         "PartyService" to setOf("PartyList"),
         "Jukebox" to setOf("GetSongQueue", "SetSongQueue"),

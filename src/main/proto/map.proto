@@ -9,6 +9,7 @@ service MapService {
   rpc GetAvailableMaps(GetAvailableMapsRequest) returns (MapList);
   rpc UpdateMapConfig(UpdateMapConfigRequest) returns (google.protobuf.Empty);
   rpc CopyMapData(CopyMapDataRequest) returns (google.protobuf.Empty);
+  rpc DeleteMap(DeleteMapRequest) returns (google.protobuf.Empty);
 }
 
 message MapList {
@@ -35,4 +36,8 @@ message UpdateMapConfigRequest {
 message CopyMapDataRequest {
   string source_map_id = 1;
   string target_map_id = 2;
+}
+
+message DeleteMapRequest {
+  string map_id = 1;
 }
