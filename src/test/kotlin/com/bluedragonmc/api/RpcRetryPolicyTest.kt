@@ -9,7 +9,7 @@ class RpcRetryPolicyTest {
 
     @Test
     fun `every retryable method exists in the generated service descriptors`() {
-        val missing = RpcRetryPolicy.retryableMethods.flatMap { (service, methods) ->
+        val missing = RpcRetryPolicy.retryableMethods.flatMap { [service, methods] ->
             val declared = declaredMethods(service)
             methods.filterNot { it in declared }.map { "$service/$it" }
         }

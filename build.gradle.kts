@@ -131,6 +131,9 @@ publishing {
 val javaVersion = catalog.findVersion("jvm").get().requiredVersion.toInt()
 
 kotlin {
+    compilerOptions {
+        freeCompilerArgs.add("-Xname-based-destructuring=complete")
+    }
     jvmToolchain {
         languageVersion.set(JavaLanguageVersion.of(javaVersion))
     }

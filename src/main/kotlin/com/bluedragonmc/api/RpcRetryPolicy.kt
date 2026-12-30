@@ -22,7 +22,7 @@ object RpcRetryPolicy {
      * A gRPC service config, suitable for [io.grpc.ManagedChannelBuilder.defaultServiceConfig].
      */
     val serviceConfig: Map<String, Any> = mapOf(
-        "methodConfig" to retryableMethods.map { (service, methods) ->
+        "methodConfig" to retryableMethods.map { [service, methods] ->
             mapOf(
                 "name" to methods.map { mapOf("service" to service, "method" to it) },
                 "retryPolicy" to mapOf(
